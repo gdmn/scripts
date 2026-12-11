@@ -1,10 +1,6 @@
 #! /usr/bin/env bash
 
 command -v mailx >/dev/null 2>&1 || { echo >&2 "Required command mailx is not installed."; exit 1; }
-if ! grep mta $HOME/.mailrc 2>/dev/null | grep smtp 2>/dev/null 1>&2; then
-    echo "SMTP must be configured" >&2
-    exit 1
-fi
 CONF=$HOME/.config/mailme.conf
 if [ ! -e $CONF ]; then
     echo "Can not find $CONF" >&2
